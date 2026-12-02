@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-26",
+  "kind": "offline-static-checks-only",
+  "python": "3.9.6",
+  "pyyaml": "6.0.3",
+  "unit_tests": 26,
+  "unit_test_result": "passed",
+  "examples": [
+    {
+      "input": "deploy-naive.yaml",
+      "exit_code": 1,
+      "counts": {
+        "pass": 4,
+        "fail": 9,
+        "review": 5
+      }
+    },
+    {
+      "input": "deploy-hardened.yaml",
+      "exit_code": 3,
+      "counts": {
+        "pass": 14,
+        "fail": 0,
+        "review": 4
+      }
+    }
+  ],
+  "live_cluster_validation": false
+}

@@ -1,0 +1,12 @@
+长请求 A 分片 1：v1 → deepseek-chat
+发布 v2：已提交并生效
+新请求 B 分片 1：v2 → qwen-max
+发布无效 v3：拒绝：路由 chat-default 指向未知模型 qwen-maxx
+收到迟到 v1：拒绝：版本落后于当前版本
+长请求 A 分片 20：v1 → deepseek-chat
+长请求 A 完成
+新请求 B 分片 5：v2 → qwen-max
+新请求 B 完成
+重新加载：v2（没有被引导配置 v1 覆盖）
+有意回退：发布 v4，恢复 v1 路由；已提交并生效
+最终配置：v4 → deepseek-chat

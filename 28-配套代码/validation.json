@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-28",
+  "scope": "offline finite-window queueing simulation and publication figures",
+  "python_simulation": "3.9.6",
+  "unit_tests": 13,
+  "unit_tests_passed": 13,
+  "runs": 150,
+  "workloads": 50,
+  "arrivals_across_workloads": 1441444,
+  "common_inputs_verified": true,
+  "conservation_verified": true,
+  "article_tables_verified": true,
+  "figures": 3,
+  "svg_and_png_verified": true,
+  "color_and_grayscale_reviewed": true,
+  "geometry_checks_passed": true,
+  "source_sha256": "5530b254dca594fde496fa2850f9c64c9f6d8bdf61a063c8d062031af20e4d28",
+  "live_gpu_validation": false,
+  "cloud_api_calls": false,
+  "kubernetes_deployment": false,
+  "plotting": {
+    "python": "3.12",
+    "matplotlib": "3.11.2",
+    "installation": "temporary directory only"
+  }
+}

@@ -1,0 +1,21 @@
+普通请求
+  → 200 selected
+  候选：10.0.0.13:8000,10.0.0.11:8000,10.0.0.12:8000
+合成前缀估计：副本 12 命中 90%
+  → 200 selected
+  候选：10.0.0.12:8000,10.0.0.13:8000,10.0.0.11:8000
+sql-lora：11 已加载，12 获准按需加载
+  → 200 selected
+  候选：10.0.0.11:8000,10.0.0.12:8000
+未知或未获准的模型
+  → 400 unknown_or_disallowed_model
+显式空候选子集
+  → 503 no_eligible_endpoint
+全部饱和：可丢弃请求
+  → 429 shed_at_capacity
+全部饱和：非可丢弃请求
+  → 503 capacity_exhausted
+全部指标过期
+  → 503 metrics_unavailable
+没有就绪副本
+  → 503 no_eligible_endpoint

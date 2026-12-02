@@ -1,0 +1,10 @@
+model_list:
+  - model_name: bench
+    litellm_params:
+      model: openai/mock-model
+      api_base: http://127.0.0.1:9000/v1
+      api_key: sk-mock
+general_settings:
+  master_key: sk-bench
+litellm_settings:
+  drop_params: true

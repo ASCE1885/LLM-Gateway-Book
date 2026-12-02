@@ -1,0 +1,5 @@
+{"id":0,"planned_ms":0,"started_ms":0.030334,"headers_ms":12.015334,"first_text_ms":12.105834,"terminal_ms":21.290542,"protocol_complete":true,"delivery_complete":true,"outcome":"complete","timely":true}
+{"id":1,"planned_ms":100,"started_ms":101.045209,"headers_ms":112.643167,"first_text_ms":112.674084,"terminal_ms":122.092584,"protocol_complete":true,"delivery_complete":true,"outcome":"complete","timely":true}
+{"id":2,"planned_ms":200,"started_ms":200.834959,"headers_ms":212.257084,"first_text_ms":212.278709,"terminal_ms":221.398459,"protocol_complete":true,"delivery_complete":true,"outcome":"complete","timely":true}
+{"id":3,"planned_ms":300,"started_ms":301.033334,"headers_ms":312.697375,"first_text_ms":312.746334,"terminal_ms":321.985209,"protocol_complete":true,"delivery_complete":true,"outcome":"complete","timely":true}
+{"id":4,"planned_ms":400,"started_ms":401.045875,"headers_ms":412.728584,"first_text_ms":412.7565,"terminal_ms":422.106584,"protocol_complete":true,"delivery_complete":true,"outcome":"complete","timely":true}

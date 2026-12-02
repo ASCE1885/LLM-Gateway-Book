@@ -1,0 +1,14 @@
+{
+  "kind": "functional-smoke-only",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "upstream": "local synthetic Go mock",
+  "gateway": "existing minimal Go gateway",
+  "mock": {
+    "first_wait_ms": 10,
+    "content_events": 5,
+    "gap_ms": 2
+  },
+  "arrival_window_ms": 500,
+  "not_a_resource_benchmark": true,
+  "note": "本地协议和测量链路检查；不与 Linux 历史性能比较。"
+}

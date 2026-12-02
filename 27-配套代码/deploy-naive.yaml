@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: llm-gateway}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: llm-gateway}}
+  template:
+    metadata: {labels: {app: llm-gateway}}
+    spec:
+      containers:
+        - name: gateway
+          image: example.com/llm-gateway:latest
+          env:
+            - {name: OPENAI_API_KEY, value: "sk-..."}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: gw, key: db}}}

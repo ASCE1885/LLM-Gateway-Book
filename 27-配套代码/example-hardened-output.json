@@ -1,0 +1,136 @@
+{
+  "scope": "static-manifest-subset",
+  "counts": {
+    "pass": 14,
+    "fail": 0,
+    "review": 4
+  },
+  "findings": [
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "token_automount",
+      "item": "关闭默认 ServiceAccount 令牌挂载",
+      "detail": "显式投射令牌与实际 RBAC 仍需另行核对"
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "hostNetwork",
+      "item": "不启用 hostNetwork",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "hostPID",
+      "item": "不启用 hostPID",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "hostIPC",
+      "item": "不启用 hostIPC",
+      "detail": ""
+    },
+    {
+      "status": "review",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "image_digest",
+      "item": "镜像使用完整 SHA-256 摘要",
+      "detail": "零摘要是占位值；摘要形式通过不代表制品存在、可信或已验证签名"
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "nonroot",
+      "item": "有效配置要求非 root",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "privileged",
+      "item": "不启用特权容器",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "readonly",
+      "item": "根文件系统只读",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "escalation",
+      "item": "禁止额外提权",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "capabilities",
+      "item": "丢弃全部权能且不重新添加",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "seccomp",
+      "item": "显式配置 seccomp 策略",
+      "detail": "Localhost 策略内容需要另外审核"
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "literal_credentials",
+      "item": "未发现命名规则覆盖的明文凭证变量",
+      "detail": "只检查变量名模式，不证明清单没有其他敏感材料；不回显变量值"
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway/container:gateway",
+      "code": "resource_limits",
+      "item": "声明有效正数 CPU 与内存上限",
+      "detail": "仅验证支持的数量格式，不判断业务容量是否合适"
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "egress_selected",
+      "item": "存在选中该 Pod 的 Egress 策略",
+      "detail": ""
+    },
+    {
+      "status": "pass",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "egress_targets",
+      "item": "未发现示例定义的全目标出站放行",
+      "detail": "检查所有选中策略的并集；CIDR 组合、目标授权与端口范围需人工核对"
+    },
+    {
+      "status": "review",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "runtime_network",
+      "item": "验证实际网络执行与获准目的地",
+      "detail": "包含 CNI、完整策略集合、DNS、出口代理、直连绕过及元数据路径"
+    },
+    {
+      "status": "review",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "runtime_identity",
+      "item": "验证实际 RBAC 与凭证生命周期",
+      "detail": "包含身份联邦、挂载文件权限、读取范围、更新及撤销效果"
+    },
+    {
+      "status": "review",
+      "resource": "gateway-demo/llm-gateway",
+      "code": "artifact_trust",
+      "item": "验证制品来源、签名策略与已知漏洞",
+      "detail": "摘要形式或占位清单不能提供这些证据"
+    }
+  ]
+}

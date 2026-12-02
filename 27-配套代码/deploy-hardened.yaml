@@ -1,0 +1,84 @@
+# 结构示例，不可直接生产部署：替换镜像，并按 README 配置 Secret、代理与应用。
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: llm-gateway
+  namespace: gateway-demo
+# 本例数据面不调用 Kubernetes API；不创建 RoleBinding。
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-gateway
+  namespace: gateway-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: llm-gateway}
+  template:
+    metadata:
+      labels: {app: llm-gateway}
+    spec:
+      serviceAccountName: llm-gateway
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: gateway
+          # 全零摘要是明确占位符，检查器会标为待验证。
+          image: example.com/llm-gateway@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          securityContext:
+            privileged: false
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          env:
+            # 应用约定：读取并重新加载此文件；不是 LiteLLM 的通用内置参数。
+            - {name: OPENAI_API_KEY_FILE, value: /var/run/provider-credentials/openai}
+            # HTTP 库/SDK 必须实际使用这个代理；仅声明变量不保证代理生效。
+            - {name: HTTPS_PROXY, value: 'http://egress-proxy.egress-proxy.svc.cluster.local:3128'}
+            - {name: HTTP_PROXY, value: 'http://egress-proxy.egress-proxy.svc.cluster.local:3128'}
+          resources:
+            requests: {cpu: '500m', memory: 256Mi}
+            limits: {cpu: '2', memory: 1Gi, ephemeral-storage: 128Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: provider-credentials, mountPath: /var/run/provider-credentials, readOnly: true}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+        - name: provider-credentials
+          secret:
+            secretName: gw-provider-keys
+            defaultMode: 0440
+            items: [{key: openai, path: openai}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: llm-gateway-egress
+  namespace: gateway-demo
+spec:
+  podSelector:
+    matchLabels: {app: llm-gateway}
+  policyTypes: [Egress]
+  egress:
+    # 标签取决于实际 DNS 部署；NodeLocal DNS 等场景需另配、另验。
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+    # 两个选择器位于同一 peer，是 AND；只允许指定命名空间的代理 Pod。
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: egress-proxy}
+          podSelector:
+            matchLabels: {app: egress-proxy}
+      ports: [{port: 3128, protocol: TCP}]

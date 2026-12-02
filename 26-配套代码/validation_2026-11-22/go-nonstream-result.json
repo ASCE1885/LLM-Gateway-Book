@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "contract": "single-choice-text-stop-v1",
+  "settings": {
+    "completion_limit_ms": 2000,
+    "concurrency": 10,
+    "first_text_limit_ms": 0,
+    "go_runtime": "go1.25.3",
+    "max_inflight": 10000,
+    "max_start_lag_ms": 100,
+    "prompt_kib": 1,
+    "quantile": "nearest-rank",
+    "rate": 10,
+    "stream": false,
+    "timeout_ms": 120000,
+    "url": "http://127.0.0.1:65047/v1/chat/completions"
+  },
+  "counts": {
+    "delivery_complete": 5,
+    "delivery_complete_in_window": 5,
+    "delivery_failed": 0,
+    "latency_evaluated": 5,
+    "latency_pass": 5,
+    "latency_pass_in_window": 5,
+    "not_started": 0,
+    "planned": 5,
+    "protocol_complete": 5,
+    "started": 5,
+    "started_in_window": 5,
+    "terminal_in_window": 5
+  },
+  "outcomes": {
+    "complete": 5
+  },
+  "windows_seconds": {
+    "arrival": 0.5,
+    "drain": 0.001186541000000041,
+    "full_run": 0.501186541
+  },
+  "rates_per_second": {
+    "delivery_complete_full_run": 9.976325361857631,
+    "delivery_complete_in_arrival_window": 10,
+    "latency_pass_in_arrival_window": 10,
+    "planned_arrival": 10,
+    "started_in_arrival_window": 10,
+    "terminal_in_arrival_window": 10
+  },
+  "latencies_ms": {
+    "completion_from_planned_delivered": {
+      "n": 5,
+      "p50": 11.96366599999999,
+      "p99": 19.436082999999996
+    },
+    "first_text_from_planned_observed": {
+      "n": 0,
+      "p50": null,
+      "p99": null
+    },
+    "first_text_from_started_observed": {
+      "n": 0,
+      "p50": null,
+      "p99": null
+    },
+    "schedule_lag_started": {
+      "n": 5,
+      "p50": 0.16300000000001091,
+      "p99": 1.1194579999999945
+    },
+    "terminal_from_planned_all_started": {
+      "n": 5,
+      "p50": 11.96366599999999,
+      "p99": 19.436082999999996
+    }
+  },
+  "generator_schedule_valid": true
+}

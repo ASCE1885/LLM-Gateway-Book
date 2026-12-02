@@ -1,0 +1,381 @@
+{
+  "provenance": "保存的历史汇总；本次未执行资源基准复跑",
+  "main_batch": "recheck_2026-10",
+  "metric_notes": {
+    "delta": "两个分布的 P50 之差；不是逐请求开销分布的 P50",
+    "cpu": "CPU比例 / 完成RPS × 1000；输入已取整，仅近似，数值单位为毫秒/请求，也等于CPU秒/千请求",
+    "rss": "旧驱动 /proc VmRSS kB 除以1024，实际为 MiB；结束单点、进程树相加",
+    "old_rps": "成功数 / 含排空的全程秒数，不是计划到达率",
+    "quantile": "旧负载器 floor(q*(n-1))；没有原始样本，保留旧口径",
+    "success": "仅旧判定下 err=0；无法据汇总重算新版完成契约或 SLO"
+  },
+  "original": {
+    "low_load_and_resources": [
+      {
+        "gateway": "go",
+        "first_text_p50_ms": 1.95,
+        "direct_first_text_p50_ms": 1.44,
+        "p50_distribution_difference_ms": 0.51,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 0.5714285714285714,
+        "short_rss_end_mib": 14,
+        "bigbody_cpu_ms_per_completed_estimate": 2.2146118721461185,
+        "bigbody_rss_end_mib": 15
+      },
+      {
+        "gateway": "rust",
+        "first_text_p50_ms": 2.09,
+        "direct_first_text_p50_ms": 1.44,
+        "p50_distribution_difference_ms": 0.65,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 0.3736799350121852,
+        "short_rss_end_mib": 8,
+        "bigbody_cpu_ms_per_completed_estimate": 0.7777777777777778,
+        "bigbody_rss_end_mib": 5
+      },
+      {
+        "gateway": "python",
+        "first_text_p50_ms": 3.79,
+        "direct_first_text_p50_ms": 1.44,
+        "p50_distribution_difference_ms": 2.35,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 2.331002331002331,
+        "short_rss_end_mib": 48,
+        "bigbody_cpu_ms_per_completed_estimate": 2.1867881548974943,
+        "bigbody_rss_end_mib": 104
+      },
+      {
+        "gateway": "litellm",
+        "first_text_p50_ms": 27.66,
+        "direct_first_text_p50_ms": 1.44,
+        "p50_distribution_difference_ms": 26.22,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 26.31578947368421,
+        "short_rss_end_mib": 391,
+        "bigbody_cpu_ms_per_completed_estimate": 30.303030303030305,
+        "bigbody_rss_end_mib": 463
+      }
+    ],
+    "realistic": {
+      "15": {
+        "python": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "303.84",
+          "ttft_p99": "305.65",
+          "e2e_p50": "1318.68",
+          "e2e_p99": "1325.30",
+          "cpu": "17%",
+          "rss": "48MB"
+        },
+        "litellm": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "373.71",
+          "ttft_p99": "1142.32",
+          "e2e_p50": "1388.28",
+          "e2e_p99": "2303.11",
+          "cpu": "83%",
+          "rss": "400MB"
+        }
+      },
+      "100": {
+        "go": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "302.42",
+          "ttft_p99": "328.61",
+          "e2e_p50": "1316.24",
+          "e2e_p99": "1425.46",
+          "cpu": "23%",
+          "rss": "35MB"
+        },
+        "rust": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "302.02",
+          "ttft_p99": "306.50",
+          "e2e_p50": "1313.37",
+          "e2e_p99": "1329.88",
+          "cpu": "16%",
+          "rss": "11MB"
+        },
+        "python": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "306.71",
+          "ttft_p99": "323.81",
+          "e2e_p50": "1318.51",
+          "e2e_p99": "1339.72",
+          "cpu": "72%",
+          "rss": "64MB"
+        },
+        "litellm": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "20",
+          "ttft_p50": "30896.05",
+          "ttft_p99": "58351.11",
+          "e2e_p50": "31391.79",
+          "e2e_p99": "58992.60",
+          "cpu": "99%",
+          "rss": "419MB"
+        }
+      },
+      "150": {
+        "python": {
+          "ok": "2251",
+          "err": "0",
+          "rps": "38",
+          "ttft_p50": "24473.97",
+          "ttft_p99": "43317.18",
+          "e2e_p50": "25903.88",
+          "e2e_p99": "44386.69",
+          "cpu": "98%",
+          "rss": "77MB"
+        }
+      }
+    }
+  },
+  "recheck_2026_10": {
+    "low_load_and_resources": [
+      {
+        "gateway": "go",
+        "first_text_p50_ms": 1.46,
+        "direct_first_text_p50_ms": 1.32,
+        "p50_distribution_difference_ms": 0.14,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 0.32131147540983607,
+        "short_rss_end_mib": 14,
+        "bigbody_cpu_ms_per_completed_estimate": 1.9262295081967213,
+        "bigbody_rss_end_mib": 17
+      },
+      {
+        "gateway": "rust",
+        "first_text_p50_ms": 1.43,
+        "direct_first_text_p50_ms": 1.32,
+        "p50_distribution_difference_ms": 0.11,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 0.21739130434782608,
+        "short_rss_end_mib": 8,
+        "bigbody_cpu_ms_per_completed_estimate": 0.54,
+        "bigbody_rss_end_mib": 10
+      },
+      {
+        "gateway": "python",
+        "first_text_p50_ms": 2.8,
+        "direct_first_text_p50_ms": 1.32,
+        "p50_distribution_difference_ms": 1.48,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 2.2528735632183907,
+        "short_rss_end_mib": 48,
+        "bigbody_cpu_ms_per_completed_estimate": 1.981981981981982,
+        "bigbody_rss_end_mib": 104
+      },
+      {
+        "gateway": "litellm",
+        "first_text_p50_ms": 19.91,
+        "direct_first_text_p50_ms": 1.32,
+        "p50_distribution_difference_ms": 18.59,
+        "overhead_samples": 201,
+        "short_cpu_ms_per_completed_estimate": 21.304347826086957,
+        "short_rss_end_mib": 387,
+        "bigbody_cpu_ms_per_completed_estimate": 23.658536585365855,
+        "bigbody_rss_end_mib": 475
+      }
+    ],
+    "realistic": {
+      "15": {
+        "direct": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "301.67",
+          "ttft_p99": "302.91",
+          "e2e_p50": "1315.62",
+          "e2e_p99": "1321.85",
+          "errs": "[]",
+          "cpu": "3%",
+          "rss": "10MB"
+        },
+        "go": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "301.98",
+          "ttft_p99": "303.62",
+          "e2e_p50": "1314.66",
+          "e2e_p99": "1319.30",
+          "errs": "[]",
+          "cpu": "5%",
+          "rss": "13MB"
+        },
+        "rust": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "301.97",
+          "ttft_p99": "303.12",
+          "e2e_p50": "1315.52",
+          "e2e_p99": "1319.87",
+          "errs": "[]",
+          "cpu": "3%",
+          "rss": "6MB"
+        },
+        "python": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "303.35",
+          "ttft_p99": "306.43",
+          "e2e_p50": "1317.88",
+          "e2e_p99": "1323.48",
+          "errs": "[]",
+          "cpu": "13%",
+          "rss": "48MB"
+        },
+        "litellm": {
+          "ok": "226",
+          "err": "0",
+          "rps": "14",
+          "ttft_p50": "333.66",
+          "ttft_p99": "911.75",
+          "e2e_p50": "1359.92",
+          "e2e_p99": "1942.96",
+          "errs": "[]",
+          "cpu": "69%",
+          "rss": "396MB"
+        }
+      },
+      "100": {
+        "direct": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "301.59",
+          "ttft_p99": "304.62",
+          "e2e_p50": "1313.36",
+          "e2e_p99": "1332.95",
+          "errs": "[]",
+          "cpu": "8%",
+          "rss": "14MB"
+        },
+        "go": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "301.81",
+          "ttft_p99": "304.77",
+          "e2e_p50": "1310.22",
+          "e2e_p99": "1320.29",
+          "errs": "[]",
+          "cpu": "14%",
+          "rss": "34MB"
+        },
+        "rust": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "301.78",
+          "ttft_p99": "304.31",
+          "e2e_p50": "1309.37",
+          "e2e_p99": "1318.86",
+          "errs": "[]",
+          "cpu": "10%",
+          "rss": "11MB"
+        },
+        "python": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "92",
+          "ttft_p50": "304.95",
+          "ttft_p99": "436.20",
+          "e2e_p50": "1316.72",
+          "e2e_p99": "1446.09",
+          "errs": "[]",
+          "cpu": "60%",
+          "rss": "64MB"
+        },
+        "litellm": {
+          "ok": "1501",
+          "err": "0",
+          "rps": "24",
+          "ttft_p50": "25828.60",
+          "ttft_p99": "47342.61",
+          "e2e_p50": "26637.53",
+          "e2e_p99": "48342.64",
+          "errs": "[]",
+          "cpu": "97%",
+          "rss": "416MB"
+        }
+      },
+      "150": {
+        "direct": {
+          "ok": "2251",
+          "err": "0",
+          "rps": "138",
+          "ttft_p50": "301.60",
+          "ttft_p99": "304.90",
+          "e2e_p50": "1312.52",
+          "e2e_p99": "1323.63",
+          "errs": "[]",
+          "cpu": "9%",
+          "rss": "17MB"
+        },
+        "go": {
+          "ok": "2251",
+          "err": "0",
+          "rps": "138",
+          "ttft_p50": "301.86",
+          "ttft_p99": "306.55",
+          "e2e_p50": "1311.36",
+          "e2e_p99": "1320.24",
+          "errs": "[]",
+          "cpu": "20%",
+          "rss": "46MB"
+        },
+        "rust": {
+          "ok": "2251",
+          "err": "0",
+          "rps": "138",
+          "ttft_p50": "301.79",
+          "ttft_p99": "308.94",
+          "e2e_p50": "1311.98",
+          "e2e_p99": "1333.86",
+          "errs": "[]",
+          "cpu": "13%",
+          "rss": "14MB"
+        },
+        "python": {
+          "ok": "2251",
+          "err": "0",
+          "rps": "42",
+          "ttft_p50": "17755.70",
+          "ttft_p99": "37966.97",
+          "e2e_p50": "22565.92",
+          "e2e_p99": "39666.71",
+          "errs": "[]",
+          "cpu": "96%",
+          "rss": "77MB"
+        },
+        "litellm": {
+          "ok": "2251",
+          "err": "0",
+          "rps": "23",
+          "ttft_p50": "41350.05",
+          "ttft_p99": "80194.98",
+          "e2e_p50": "43277.37",
+          "e2e_p99": "81410.53",
+          "errs": "[]",
+          "cpu": "98%",
+          "rss": "420MB"
+        }
+      }
+    }
+  }
+}
