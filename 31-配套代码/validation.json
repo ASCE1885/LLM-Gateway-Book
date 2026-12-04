@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "python_simulation": "3.9.6",
+  "unit_tests": {
+    "passed": 20,
+    "command": "python3 -m unittest discover -s 31-配套代码 -p 'test_*.py' -v"
+  },
+  "runs": 60,
+  "input_batches": 10,
+  "unique_requests": 10463,
+  "strategy_requests": 62778,
+  "output_tokens": 12555600,
+  "itl_count": 12492822,
+  "checks": [
+    "common workload hashes regenerated for all 10 inputs",
+    "request/input/output/interval conservation and cutoff accounting",
+    "simulation source hash",
+    "remote counts, transfer work, and identical colocated results across link configurations",
+    "nearest-rank summary and example output",
+    "all six article data rows and KV byte example",
+    "all chart series",
+    "original chart retained in original section",
+    "three image references and figure numbers",
+    "Markdown tables/fences",
+    "PNG dimensions and 300 dpi",
+    "SVG parsing and editable text",
+    "minimum fonts and text boundaries",
+    "node padding and line/text/node intersections",
+    "line crossings",
+    "color and grayscale visual review",
+    "Python AST and Node syntax",
+    "historical ledger prefix unchanged",
+    "existing file changes confined to chapter 31 and ledger"
+  ],
+  "figure_specs": {
+    "reference_width_mm": 150,
+    "png_width_px": 1772,
+    "dpi": 300,
+    "min_diagram_font_pt": 9.111361079865018,
+    "min_chart_font_pt": 9.5
+  },
+  "limitations": [
+    "offline discrete-event teaching model, no real GPU or llm-d benchmark",
+    "linear iteration costs; prefill does not deliver user output in this model",
+    "unlimited decode concurrency; no memory pressure, preemption, admission, failure or cancellation",
+    "no cache, LoRA loading, tenant isolation, rollout or autoscaling implementation",
+    "serial shared transfer model does not calibrate NIXL, RDMA or real KV bytes",
+    "mixed and pure-prefill chunk limits differ; not an architecture-only comparison",
+    "seed ranges are not confidence intervals"
+  ],
+  "sha256": {
+    "31-分布-llm-d与PD分离.md": "f79c3ba9f19fd477654a7f23c494ee0668f954942d22e17114154c263b489106",
+    "31-配套代码/README.md": "01d9a63f811884000638fa9aa50decab49567af85b225f17c3bff43517004c34",
+    "31-配套代码/example-output.txt": "3568d85a43ad50cdd3eac591fffe9bb6a4b5ade500ee16bdf31569b9b0562415",
+    "31-配套代码/legacy_2026-09/output.txt": "9097ebd6ebf463bb0fcf6029ae4a9dfc37a5febf92db32c21491543c11fb3f98",
+    "31-配套代码/legacy_2026-09/pd_sim.py": "079182cce662d28c2eb3675ec2ec1d656a5984f8559cf83573425d1a483f33f6",
+    "31-配套代码/pd_sim.py": "bab94fa5aee224f6d0de1d6c3c7c1a77ff740e9c9f2d3075b113b4e15d38bee6",
+    "31-配套代码/render_figures.mjs": "cb06972e22eed7710f46e1c5157f189aaf67507a1224c582ffc8fb59b84aff03",
+    "31-配套代码/render_results.py": "623b451a45b813260fc6ff7c27f0698ee9f9be6080ffcef4de642332ea61a62b",
+    "31-配套代码/results.json": "2a599e31c81ce2e9c5180c96743375a053e34cad968b799d54273370ebf75051",
+    "31-配套代码/test_pd_sim.py": "1043b1dc93098d89f416c6aeeffd0433f16e3b7fd1d2f08213a012455679f001",
+    "31-配套代码/validate_artifacts.py": "b61d6684704ba5bebdc364288dfb80d15ac0d4c67ab508f653453364e0557253",
+    "配图/31-PD分离.png": "880380adb9f2caf074e5cbfbefabfcaf3fe0446eaa667ef3ee1408441a3991ee",
+    "配图/31-llm-d请求执行路径.png": "8af64522042204b0e5c130174582cb4196c9fe49430458c70173a3c26a5bc45b",
+    "配图/31-选择性PD决策.png": "dd0726d490e3243bc82596fbe7769c1fc7184569e52cd5f092c15967838e9000",
+    "配图/源文件/31-PD分离.svg": "cfc8cc906c854ade7bf3d81584be89419ba113eff35b1bade8f250b015aa81cd",
+    "配图/源文件/31-llm-d请求执行路径.svg": "67b0178e829510bfbc2de128461008bb27cc2ef7beaaba43a6396e1a736bbf25",
+    "配图/源文件/31-选择性PD决策.svg": "1300c845e3f16d10c7993f177a6d7579c3f076ef388d20f867bde6243c9d75bf"
+  }
+}

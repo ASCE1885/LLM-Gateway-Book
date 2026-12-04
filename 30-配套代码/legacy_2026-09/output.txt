@@ -1,0 +1,17 @@
+8 个副本；前缀总量 / 集群缓存容量 = 102%；无缓存时负载约 117%
+
+【客户活跃度较均匀，Zipf=1.0】
+策略             TTFT 均值       P90       P99     Token 命中率
+random           1.21s     2.54s     4.92s        39.9%
+least_load       0.48s     0.79s     1.15s        39.8%
+affinity         0.18s     0.26s     0.93s        81.9%
+approx           0.18s     0.32s     0.72s        76.8%
+precise          0.16s     0.20s     0.72s        79.3%
+
+【少数客户非常活跃（热点），Zipf=1.5】
+策略             TTFT 均值       P90       P99     Token 命中率
+random           0.37s     0.81s     1.56s        67.9%
+least_load       0.23s     0.72s     0.72s        67.5%
+affinity         0.29s     0.63s     1.97s        82.8%
+approx           0.16s     0.19s     0.72s        79.9%
+precise          0.14s     0.16s     0.72s        82.3%

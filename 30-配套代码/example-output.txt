@@ -1,0 +1,18 @@
+Finished Zipf=0.0
+Finished Zipf=1.0
+Finished Zipf=1.5
+Zipf=0.0 random          mean=55.637s P99=132.250s hit=9.9%
+Zipf=0.0 least_inflight  mean=51.752s P99=96.646s hit=9.9%
+Zipf=0.0 affinity        mean=0.588s P99=5.608s hit=74.0%
+Zipf=0.0 history         mean=0.580s P99=1.588s hit=44.5%
+Zipf=0.0 events          mean=0.334s P99=1.008s hit=64.0%
+Zipf=1.0 random          mean=1.220s P99=4.957s hit=39.9%
+Zipf=1.0 least_inflight  mean=0.508s P99=1.408s hit=39.9%
+Zipf=1.0 affinity        mean=0.186s P99=0.988s hit=80.4%
+Zipf=1.0 history         mean=0.200s P99=0.795s hit=75.5%
+Zipf=1.0 events          mean=0.180s P99=0.720s hit=77.5%
+Zipf=1.5 random          mean=0.380s P99=1.656s hit=67.6%
+Zipf=1.5 least_inflight  mean=0.237s P99=0.720s hit=67.5%
+Zipf=1.5 affinity        mean=0.192s P99=0.804s hit=82.4%
+Zipf=1.5 history         mean=0.155s P99=0.720s hit=79.6%
+Zipf=1.5 events          mean=0.135s P99=0.720s hit=81.9%

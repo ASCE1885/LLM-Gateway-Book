@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "python_simulation": "3.9.6",
+  "unit_tests": {
+    "passed": 17,
+    "command": "python3 -m unittest discover -s 30-配套代码 -p test_*.py -v"
+  },
+  "runs": 150,
+  "input_batches": 30,
+  "unique_requests": 701481,
+  "strategy_requests": 3507405,
+  "checks": [
+    "common workload hashes regenerated for all 30 inputs",
+    "request/token/per-replica conservation",
+    "simulation source hash",
+    "nearest-rank summary and example output",
+    "all 15 article data rows",
+    "all chart series",
+    "original chart retained in original section",
+    "three image references and figure numbers",
+    "Markdown tables/fences",
+    "PNG dimensions and 300 dpi",
+    "SVG parsing and editable text",
+    "minimum fonts and text boundaries",
+    "node padding and line/text/node intersections",
+    "line crossings",
+    "color and grayscale visual review",
+    "Python AST and Node syntax",
+    "historical ledger prefix unchanged",
+    "existing file changes confined to chapter 30 and ledger"
+  ],
+  "figure_specs": {
+    "reference_width_mm": 150,
+    "png_width_px": 1772,
+    "dpi": 300,
+    "min_diagram_font_pt": 9.111361079865018,
+    "min_chart_font_pt": 9.5
+  },
+  "limitations": [
+    "offline serial prefill model, no GPU benchmark",
+    "no real KV Events, packet loss, replay or restart validation",
+    "no LoRA loading or tenant isolation implementation",
+    "no decoding, continuous batching, network, admission, timeouts or cancellation",
+    "seed ranges do not vary the fixed affinity hash mapping"
+  ],
+  "sha256": {
+    "30-调度-KV Cache感知路由与多LoRA适配器.md": "ae70a0741828509c834fc9f37ee77dd15fc2e2659a58d74e6568d11aa3309d55",
+    "30-配套代码/render_results.py": "84ad3c64ce6e5105b9ecad92d5b3b15a3653bf8589513a710cc62700c7622cd6",
+    "30-配套代码/test_prefix_routing_sim.py": "c8be84b06bce2f539106cdfaed7a14ffa03e3b30da4c7a78f7a5b33e75b72968",
+    "30-配套代码/validate_artifacts.py": "0b10ccc69eb5f83a071a025b7975d2d42d7a4dbc7b03c03367556e186574a9ea",
+    "30-配套代码/prefix_routing_sim.py": "0d3ea3222f35b17d725ad69e2383f4a5638d19c44a2c77f1353a4641a81bdb9c",
+    "30-配套代码/render_figures.mjs": "5551c072345e36439c5f621685b0827604bae43937208bcfbd2c26c6ad2797a8",
+    "30-配套代码/README.md": "5b9b294c6436612497d94c69dfdb93f355cdeb1a748d484a6ac06d2f9c36883e",
+    "30-配套代码/results.json": "151e282f343f94b1c8e198726475ddd5ef878bbbb9e23b290f14be87999e24fd",
+    "30-配套代码/example-output.txt": "36b0a444dc077e2baa962f31ab0d4d9d1792fc82ffac20f7edb9bac0b80621aa",
+    "配图/30-前缀感知路由.png": "9e921a8bfa16052ede77d41b736bc9bce4caec7861a95be51ac7ebbf23ced37f",
+    "配图/源文件/30-前缀感知路由.svg": "ac74b36473aaf49716a16c107f00e19893ad47f42ee86a70907e1933f05ac051",
+    "配图/30-缓存事件与路由索引.png": "befafe25a5c1b8038dbe8c670ba9356364e74dfa7d8a5e8ec80a03abf95a803f",
+    "配图/源文件/30-缓存事件与路由索引.svg": "b685f16e515f65d2ba764350f72f1d7bc4051d99d7ae2a47e518a3bad4f15e89",
+    "配图/30-LoRA服务资格与加载.png": "840891e5f9a3ca602acf7a351e640489e0cbd1b8be0d1465854fca64b308dc81",
+    "配图/源文件/30-LoRA服务资格与加载.svg": "05423bb6bbad6ad51db218302e51fbeef1e9fa1bb90781304e77ed32c130ab89"
+  }
+}

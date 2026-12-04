@@ -1,0 +1,4 @@
+部署方式         ITL P50   ITL P99   TTFT P50   TTFT P99
+混合部署            12ms      94ms      0.04s      0.76s
+P/D 分离          12ms      13ms      0.28s      2.30s
+选择性 P/D         12ms      33ms      0.04s      1.78s

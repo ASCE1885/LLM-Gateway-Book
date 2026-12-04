@@ -1,0 +1,6 @@
+baseline   colocated  ITL P50/P99=12.33/94.32 ms; TTFT P50/P99=0.055/0.745 s
+baseline   pd         ITL P50/P99=12.45/12.90 ms; TTFT P50/P99=0.336/1.461 s
+baseline   selective  ITL P50/P99=12.50/32.60 ms; TTFT P50/P99=0.055/1.243 s
+slow_link  colocated  ITL P50/P99=12.33/94.32 ms; TTFT P50/P99=0.055/0.745 s
+slow_link  pd         ITL P50/P99=12.50/12.95 ms; TTFT P50/P99=0.496/1.616 s
+slow_link  selective  ITL P50/P99=12.50/32.60 ms; TTFT P50/P99=0.055/1.428 s
