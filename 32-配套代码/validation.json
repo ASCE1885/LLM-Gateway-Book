@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-04",
+  "python_simulation": "3.9.6",
+  "unit_tests": {
+    "passed": 22,
+    "command": "python3 -m unittest discover -s 32-配套代码 -p 'test_*.py' -v"
+  },
+  "curve_points": 60,
+  "table_examples": 3,
+  "policy_demonstrations": 2,
+  "checks": [
+    "60 points independently checked against closed-form input, cache and Decimal cost calculations",
+    "two event traces checked for model/tool/history/cost conservation",
+    "shared reservations, pre-dispatch rejection and settlement tested",
+    "simulation source hash and example output",
+    "all five article numeric rows and cache/saving percentages",
+    "chart series and figures match saved results",
+    "original chart retained in original section",
+    "three image references and chronological figure numbers",
+    "Markdown tables/fences",
+    "PNG width and 300 dpi",
+    "SVG parsing and editable text",
+    "minimum fonts, text boundaries and node padding",
+    "line/text/node intersections and line crossings",
+    "color and grayscale visual review",
+    "Python AST and Node syntax",
+    "historical ledger prefix unchanged",
+    "existing file changes confined to chapter 32 and ledger"
+  ],
+  "figure_specs": {
+    "reference_width_mm": 150,
+    "png_width_px": 1772,
+    "dpi": 300,
+    "min_diagram_font_pt": 9.111361079865018,
+    "min_chart_font_pt": 9.5
+  },
+  "limitations": [
+    "deterministic offline calculation; no model or tool execution",
+    "ideal previous-input prefix cache; no write premium, TTL or eviction",
+    "synthetic token counts, prices and clock; no provider-specific billing verification",
+    "budget locking is single-process only; no durable or distributed ledger",
+    "no actual identity, authorization, MCP/A2A negotiation or tenant isolation implementation",
+    "no real remote cancellation, rollback or compensation",
+    "loop policy depends on trusted runtime progress and configured tool identities, not a complete anomaly detector"
+  ],
+  "sha256": {
+    "32-转变-从管模型到管智能体.md": "f44088311b0d551afcae423730223bb8507d375cd3412dd02b38aa829e630120",
+    "32-配套代码/README.md": "7dcc10777efb1122b12003cc960951ee3c41e7a7146d7da63c388b2fd4e7e809",
+    "32-配套代码/agent_tokens.py": "9d93473758392c55ba31ec15c8f7c536edd563bc336ab5507f6169d266735ca4",
+    "32-配套代码/example-output.txt": "f176b651a11bcbe769bd9ec8257830c53acd87bf6fd2b16412b2bdaeb37783e1",
+    "32-配套代码/legacy_2026-09/agent_tokens.py": "0481fe993fc29b65d03ed50bebb8f911cb41d3ac28400beb0c6f04d6467f9f99",
+    "32-配套代码/legacy_2026-09/output.txt": "5fceed2dced337920536f561379867bc42e448a063e8824d43088ae6d12869a2",
+    "32-配套代码/render_figures.mjs": "87af0658cdef8df542c23f2af99336cd0652e767fea660ddf11f37f363927ce5",
+    "32-配套代码/render_results.py": "93a1994525a789adb5bbbdfabc562763438b41f0630ce280e9ea74380e0d6cd4",
+    "32-配套代码/results.json": "eb9e953b017d4c22e6af3b79eac950620dc5fe0ddf5d6015d819610b1bcb6ccc",
+    "32-配套代码/test_agent_tokens.py": "37ab1a346d80db738d851f7eac7d447a244113d03021fc72d09ad4a23c11b996",
+    "32-配套代码/validate_artifacts.py": "92a7cf6caedd0107f38455c4fcfbd72d516a0c13748310df49df5cbdab3c07e2",
+    "配图/32-Agent流量.png": "4b9015e14111e4d89a22c01883a4f7118a6e0339de0dfe99724980fafe3678af",
+    "配图/32-Token增长与缓存成本.png": "a0d9ce44a4c807e29f4fcc0a9ba80369e02241cdd43b413febebf33dcb33cf5f",
+    "配图/32-任务级治理闭环.png": "b53e97597c670cfcdcce20984f3ddf45040a56b47728ba8e4f264b82cd761faa",
+    "配图/源文件/32-Agent流量.svg": "abfa527bd1e08204c4501692ae28b807aa2dcf3dc8afea5a64f9394f7495f856",
+    "配图/源文件/32-Token增长与缓存成本.svg": "568f12976d8937688d1b5580ad217cb507364460bd842acdc155de9ca842b642",
+    "配图/源文件/32-任务级治理闭环.svg": "c8432d91f69f1c92b5af8519986e880ff17d0bfdb3024b79e5ab301a2ba4945d"
+  }
+}
